@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EziApp 官方文档 - 离线版</title>
+    <meta name="description" content="EziApp 官方文档离线版本，包含完整的 API 参考、快速开始指南和最佳实践">
+    <style>
+    :root {
+        --primary-color: #6366f1;
+        --primary-hover: #4f46e5;
+        --text-primary: #1f2937;
+        --text-secondary: #6b7280;
+        --text-muted: #9ca3af;
+        --bg-primary: #ffffff;
+        --bg-secondary: #f9fafb;
+        --bg-tertiary: #f3f4f6;
+        --border-color: #e5e7eb;
+        --border-light: #f3f4f6;
+        --sidebar-width: 280px;
+        --content-max-width: 900px;
+        --code-bg: #f8fafc;
+        --code-text: #e11d48;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --radius-sm: 6px;
+        --radius-md: 8px;
+        --radius-lg: 12px;
+        --transition-fast: 150ms ease;
+        --transition-normal: 200ms ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        color: var(--text-primary);
+        background-color: var(--bg-secondary);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .layout {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--bg-primary);
+        border-right: 1px solid var(--border-color);
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        overflow-y: auto;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar-header {
+        padding: 24px 20px;
+        border-bottom: 1px solid var(--border-light);
+        flex-shrink: 0;
+    }
+
+    .sidebar-header h1 {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 4px;
+        letter-spacing: -0.025em;
+    }
+
+    .sidebar-header p {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .nav-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 12px;
+    }
+
+    .nav-section {
+        margin-bottom: 20px;
+    }
+
+    .nav-section-title {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        padding: 0 12px 8px;
+        margin-bottom: 4px;
+    }
+
+    .nav-list {
+        list-style: none;
+    }
+
+    .nav-item {
+        margin-bottom: 2px;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 8px 12px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        border-radius: var(--radius-md);
+        font-size: 14px;
+        font-weight: 500;
+        transition: all var(--transition-fast);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .nav-link:hover {
+        background-color: var(--bg-secondary);
+        color: var(--primary-color);
+    }
+
+    .nav-link.active {
+        background-color: rgba(99, 102, 241, 0.1);
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+
+    .main-wrapper {
+        flex: 1;
+        margin-left: var(--sidebar-width);
+        min-width: 0;
+    }
+
+    .content-wrapper {
+        max-width: var(--content-max-width);
+        margin: 0 auto;
+        padding: 48px 56px;
+    }
+
+    .page-section {
+        background-color: var(--bg-primary);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border-light);
+        padding: 40px;
+        margin-bottom: 32px;
+        scroll-margin-top: 32px;
+    }
+
+    .page-section:last-child {
+        margin-bottom: 0;
+    }
+
+    .page-header {
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .page-header h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+        letter-spacing: -0.025em;
+    }
+
+    .page-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .page-meta a {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+    }
+
+    .page-meta a:hover {
+        text-decoration: underline;
+    }
+
+    .markdown-body {
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--text-primary);
+    }
+
+    .markdown-body > *:first-child {
+        margin-top: 0;
+    }
+
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4,
+    .markdown-body h5,
+    .markdown-body h6 {
+        margin-top: 32px;
+        margin-bottom: 16px;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--text-primary);
+        scroll-margin-top: 24px;
+    }
+
+    .markdown-body h1 {
+        font-size: 26px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--primary-color);
+        margin-top: 0;
+    }
+
+    .markdown-body h2 {
+        font-size: 22px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .markdown-body h3 {
+        font-size: 18px;
+    }
+
+    .markdown-body h4 {
+        font-size: 16px;
+    }
+
+    .markdown-body p {
+        margin-bottom: 16px;
+        color: var(--text-primary);
+    }
+
+    .markdown-body p code {
+        background-color: var(--code-bg);
+        padding: 2px 6px;
+        border-radius: var(--radius-sm);
+        font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+        font-size: 13px;
+        color: var(--code-text);
+        font-weight: 500;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+        margin-bottom: 16px;
+        padding-left: 24px;
+        color: var(--text-primary);
+    }
+
+    .markdown-body li {
+        margin-bottom: 6px;
+        line-height: 1.7;
+    }
+
+    .markdown-body li > ul,
+    .markdown-body li > ol {
+        margin-top: 6px;
+        margin-bottom: 0;
+    }
+
+    .markdown-body pre {
+        background-color: var(--code-bg);
+        padding: 16px 20px;
+        border-radius: var(--radius-md);
+        overflow-x: auto;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-color);
+    }
+
+    .markdown-body pre code {
+        background: none;
+        padding: 0;
+        font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--text-primary);
+    }
+
+    .markdown-body blockquote {
+        border-left: 4px solid var(--primary-color);
+        padding: 12px 16px 12px 20px;
+        margin: 20px 0;
+        color: var(--text-secondary);
+        background-color: rgba(99, 102, 241, 0.04);
+        border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+
+    .markdown-body blockquote p {
+        margin-bottom: 0;
+    }
+
+    .markdown-body a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color var(--transition-fast);
+    }
+
+    .markdown-body a:hover {
+        text-decoration: underline;
+        color: var(--primary-hover);
+    }
+
+    .markdown-body table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+        border: 1px solid var(--border-color);
+        padding: 12px 16px;
+        text-align: left;
+    }
+
+    .markdown-body th {
+        background-color: var(--bg-secondary);
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .markdown-body tr:nth-child(even) {
+        background-color: var(--bg-secondary);
+    }
+
+    .markdown-body img {
+        max-width: 100%;
+        border-radius: var(--radius-md);
+        margin: 20px 0;
+        box-shadow: var(--shadow-md);
+    }
+
+    .markdown-body hr {
+        border: none;
+        border-top: 1px solid var(--border-color);
+        margin: 32px 0;
+    }
+
+    .markdown-body strong {
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+
+    .markdown-body em {
+        font-style: italic;
+    }
+
+    .markdown-body del {
+        text-decoration: line-through;
+        color: var(--text-muted);
+    }
+
+    .back-to-top {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        width: 44px;
+        height: 44px;
+        background-color: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: var(--shadow-md);
+        transition: all var(--transition-normal);
+        z-index: 100;
+        border: none;
+        cursor: pointer;
+    }
+
+    .back-to-top:hover {
+        background-color: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px -5px rgb(0 0 0 / 0.2);
+    }
+
+    .page-indicator {
+        position: fixed;
+        top: 50%;
+        right: 24px;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 40;
+    }
+
+    .page-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--border-color);
+        transition: all var(--transition-fast);
+        cursor: pointer;
+    }
+
+    .page-dot.active {
+        background-color: var(--primary-color);
+        transform: scale(1.25);
+    }
+
+    .page-dot:hover {
+        background-color: var(--primary-color);
+    }
+
+    @media (max-width: 1024px) {
+        .sidebar {
+            width: 100%;
+            position: relative;
+            border-right: none;
+            border-bottom: 1px solid var(--border-color);
+            max-height: 280px;
+        }
+
+        .layout {
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            margin-left: 0;
+        }
+
+        .content-wrapper {
+            padding: 24px 16px;
+        }
+
+        .page-section {
+            padding: 24px;
+        }
+
+        .page-header h2 {
+            font-size: 22px;
+        }
+
+        .back-to-top {
+            bottom: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+        }
+
+        .page-indicator {
+            display: none;
+        }
+    }
+
+    @media print {
+        .sidebar,
+        .back-to-top,
+        .page-indicator {
+            display: none;
+        }
+
+        .main-wrapper {
+            margin-left: 0;
+        }
+
+        .content-wrapper {
+            padding: 0;
+            max-width: none;
+        }
+
+        .page-section {
+            box-shadow: none;
+            border: none;
+            page-break-inside: avoid;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 EziApp 文档</h1>
+                <p>生成时间: 2026-05-02 20:29:22</p>
+            </div>
+            <div class="nav-container">
+                <nav>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                    <a href="#page-0" class="nav-link active">EziApp 文档</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-1" class="nav-link">AI Skills 介绍</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-2" class="nav-link">为应用程序配置包名</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-3" class="nav-link">EziApp 是什么？</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-4" class="nav-link">配置</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-5" class="nav-link">扩展 API 参考</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-6" class="nav-link">从 vite 项目创建应用</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-7" class="nav-link">几种储存数据方案</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-8" class="nav-link">GitHub Copilot</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-9" class="nav-link">Cursor Rules</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-10" class="nav-link">应用</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-11" class="nav-link">社区扩展</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-12" class="nav-link">发布扩展</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-13" class="nav-link">构建与发布</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-14" class="nav-link">使用系统原生弹窗</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-15" class="nav-link">使用系统主题强调色</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-16" class="nav-link">创建扩展</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-17" class="nav-link">EziApp Prompt</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-18" class="nav-link">窗口</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-19" class="nav-link">应用</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-20" class="nav-link">从模板创建应用</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-21" class="nav-link">终端</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-22" class="nav-link">文件</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-23" class="nav-link">配置你的应用</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-24" class="nav-link">安装扩展</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-25" class="nav-link">创建你的第一个 EziApp 应用</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-26" class="nav-link">后端区分客户端版本</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-27" class="nav-link">托盘</a>
+                </li>
+                    <li class="nav-item">
+                    <a href="#page-28" class="nav-link">官方扩展</a>
+                </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        
+        <div class="main-wrapper">
+            <div class="content-wrapper">
+                <section id="page-0" class="page-section">
+                <div class="page-header">
+                    <h2>EziApp 文档</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/" target="_blank" rel="noopener noreferrer">https://eziapp.dev/</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>EziApp更快、更轻量</h1>
+<p>使用Web技术构建原生能力客户端
+<a href="https://eziapp.dev/quick-start/introduction.html">开始使用</a>
+<a href="https://eziapp.dev/api-reference/config.html">API 参考</a>
+npm create eziapp@latest
+🛠️</p>
+<h2>一键式开发到打包流程</h2>
+<p>提供 CLI 工具链，一条命令即可生成项目骨架、启动开发模式、或执行生产打包，无需安装复杂的SDK。
+📦</p>
+<h2>轻量打包与分发</h2>
+<p>生成体积超小的运行时二进制，示例程序打包体积只有 800KB！如果启用UPX压缩更是降低至 270KB!
+🖥️</p>
+<h2>WebView 环境复用</h2>
+<p>所有应用共享同一套 GPU、网络与存储服务进程。内存边际占用仅约 15MB，启动速度更快。
+🧩</p>
+<h2>无缝调用原生能力</h2>
+<p>使用 TS/JS 即可调用类型化的原生能力 API，前端与本地能力自然衔接，减少上下文切换。
+⚡</p>
+<h2>极速开发反馈</h2>
+<p>借助 Vite 的极速冷启动与热模块替换，修改界面立刻可见，开发体验近乎实时，迭代速度提升数倍。
+🎨</p>
+<h2>原生视觉与交互</h2>
+<p>支持系统原生窗口效果（例如云母、亚克力等），让你的应用在外观与交互上都贴合平台风格。</p>
+                </div>
+            </section>
+            <section id="page-1" class="page-section">
+                <div class="page-header">
+                    <h2>AI Skills 介绍</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/ai-skills/introduction.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/ai-skills/introduction.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>AI Skills 介绍 为了帮助开发者更高效地使用 EziApp，我们提供了一系列专为 AI 编程助手（如 GitHub Copilot, Cursor, ChatGPT 等）设计的 Prompt 和规则文件。</h1>
+<p>这些配置文件可以让 AI 更好地理解 EziApp 的架构、API 和最佳实践，从而为你生成更准确的代码。</p>
+<h2>可用资源 * <strong><a href="https://eziapp.dev/ai-skills/copilot-instructions.html">GitHub Copilot</a></strong> : 适用于 <code>.github/copilot-instructions.md</code> 的配置。</h2>
+<ul>
+<li><strong><a href="https://eziapp.dev/ai-skills/cursor-rules.html">Cursor Rules</a></strong> : 适用于 <code>.cursorrules</code> 的配置。</li>
+<li><strong><a href="https://eziapp.dev/ai-skills/expert-prompt.html">EziApp Prompt</a></strong> : 适用于直接与 ChatGPT/Claude 对话使用的 System Prompt。</li>
+</ul>
+<h2>如何使用 选择适合你开发工具的配置，复制内容到对应位置即可。</h2>
+<p>WARNING
+这些提示词还需要 eziapp org 进一步改进。</p>
+                </div>
+            </section>
+            <section id="page-2" class="page-section">
+                <div class="page-header">
+                    <h2>为应用程序配置包名</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/best-practices/%E4%B8%BA%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E9%85%8D%E7%BD%AE%E5%8C%85%E5%90%8D.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/best-practices/%E4%B8%BA%E5%BA%94%E7%94%A8%E7%A8%8B%E5%BA%8F%E9%85%8D%E7%BD%AE%E5%8C%85%E5%90%8D.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>为应用程序配置包名 EziApp 通过包名来识别不同的应用程序。</h1>
+<p>包名不仅是应用的全局唯一标识符，也是 EziApp 在 <strong>权限管理</strong> 与 <strong>数据存储</strong> 中的核心依据。包名冲突会严重涉及数据安全，所以开发者在开发时需要主动遵守安全规范，EziApp 也被设计为当冲突产生时 <strong>拒绝启动</strong> 或者 <strong>清除程序数据</strong> 。
+EziApp 目前还没有一个严格的包名身份验证机构，所以对于一台电脑来说包名是以先安装的应用为准的。为了减少包名冲突，开发者应当自觉选择一个难以发生冲突的包名以防止未来产生新的麻烦。
+包名的配置位于文件 <code>ezi.config.ts</code> 中，这个文件通常是自动生成的。其中 <code>package</code> 为包名配置。
+ezi.config.ts</p>
+<pre><code>import { defineConfig } from "@eziapp-org/bridge";
+export default defineConfig({
+    application: {
+        package: "com.ezi.myapp",
+        // 其他内容...
+    },
+    // 其他内容...
+});
+</code></pre>
+<p><code>package</code> 字段应当设置为全局唯一的标识符，通常推荐采用 <strong>域名倒序</strong> 的命名方式，例如：
+  * <code>com.example.myapp</code>
+  * <code>org.company.product</code>
+EziApp 使用包名来区分不同的应用程序，并为每个应用程序单独存储数据。<br/>
+如果包名冲突，会导致应用 <strong>拒绝启动</strong> ，或者为了安全起见触发 <strong>应用程序数据清除</strong> 。</p>
+<h2>最佳实践 * <strong>唯一性</strong> ：确保包名在全局范围内唯一，避免与其他应用冲突。</h2>
+<ul>
+<li><strong>稳定性</strong> ：包名一旦确定，不应随意修改，否则会导致原有数据无法识别。</li>
+<li><strong>规范性</strong> ：推荐使用域名倒序方式，既能保证唯一性，又能体现组织或项目来源。</li>
+<li><strong>安全性</strong> ：包名与应用数据绑定，冲突时系统会清理数据以防止泄露或混乱。</li>
+<li><strong>扩展性</strong> ：同一组织的不同应用可以共享前缀，例如：<code>org.company.app1</code>、<code>org.company.app2</code>。</li>
+</ul>
+                </div>
+            </section>
+            <section id="page-3" class="page-section">
+                <div class="page-header">
+                    <h2>EziApp 是什么？</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/quick-start/introduction.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/quick-start/introduction.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>EziApp 是什么？ EziApp 是一个轻量级的跨平台桌面应用框架，目标是把现代前端（尤其是 Vite 工程）与原生桌面能力无缝结合。它由一个用 C++ 编写的本地运行时（eziapp-core）与一个运行在前端的桥接层（eziapp-bridge）组成，提供可扩展的“扩展（extensions）”机制用于访问原生功能（例如托盘、终端、文件系统、窗口管理等）。</h1>
+<p>WARNING
+注意：本框架正在快速迭代中，当前 API 尚未稳定，请不要用于生产环境。
+框架默认内置权限控制机制，开发者无需声明权限。当调用敏感 API 时，系统会自动弹出权限询问窗口，用户可选择“本次运行允许”、“允许一次”或“拒绝”，确保安全性与用户控制权。
+EziApp 在软件体积和内存占用上具有重大突破！在软件体积上，得益于仅引入极少的依赖库的 eziapp-core 和使用系统 webview，EziApp 的打包体积在 <strong>800kb</strong> 左右，如果启用 UPX 还能降低到 <strong>270kb</strong> 。
+在内存占用上，EziApp 通过复用 webview 环境和包名机制确保安全，多个应用共用同一个 webview GPU进程、网络进程、储存服务进程等，这使得 EziApp 应用的内存边际占用降低。最终可实现平均每个应用仅占用 <strong>15MB</strong> 内存！并且在该特性下，新应用不需要初始化 webview 环境，启动速度更快。
+此外，EziApp 内置了一个灵活的 builder 系统，支持跨平台打包（Windows ~~/ macOS / Linux~~ ）与热更新开发体验。开发者可以使用统一的配置文件（如 ezi.config.ts）定义窗口行为和版本信息等，并通过一条命令完成资源自动嵌入、构建、调试与分发。
+TIP
+想快速尝试一下？跳转到 <a href="https://eziapp.dev/quick-start/helloworld.html">Hello World</a>。
+TIP
+  * 欢迎加入 <a href="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&amp;k=pDKKVfKxhRI2u-m9dUaGExIF2ZysBmqP&amp;authKey=23jISVF8M%2F9Sx7%2Fi2fTlYSAt9qZIdO7EirVHqP2cVOATkACvEHzOoHP4PvOlxwPB&amp;noverify=0&amp;group_code=776569407">官方 QQ 交流群</a> <strong>776569407</strong> ，与社区成员交流经验，获取最新动态、技术支持与反馈。
+  * 前往 <a href="https://github.com/eziapp-org">Github 仓库</a> 查看源代码、文档以及相关 Issues，参与讨论与贡献。</p>
+                </div>
+            </section>
+            <section id="page-4" class="page-section">
+                <div class="page-header">
+                    <h2>配置</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/config.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/config.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>配置 ## 导入 TypeScript</h1>
+<pre><code>import { defineConfig } from "@eziapp-org/bridge";
+</code></pre>
+<h2>定义 * <a href="https://eziapp.dev/api-reference/application.html">EziApplication</a>：Ezi 应用</h2>
+<ul>
+<li><a href="https://eziapp.dev/api-reference/window.html">WindowOptions</a>：Ezi 窗口选项</li>
+<li><a href="https://eziapp.dev/api-reference/tray.html">TrayMenuItem</a>：Ezi 托盘项目</li>
+</ul>
+<pre><code>export type EziConfig = {
+    application: EziApplication;
+    window?: WindowOptions;
+    tray?: TrayMenuItem[];
+};
+export declare function defineConfig(config: EziConfig): EziConfig;
+</code></pre>
+                </div>
+            </section>
+            <section id="page-5" class="page-section">
+                <div class="page-header">
+                    <h2>扩展 API 参考</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/developer-guide/plugin-api.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/developer-guide/plugin-api.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>扩展</h1>
+<p>API 参考 ⚠️ 该页面还在建设中....</p>
+                </div>
+            </section>
+            <section id="page-6" class="page-section">
+                <div class="page-header">
+                    <h2>从 vite 项目创建应用</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/quick-start/vite.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/quick-start/vite.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>从 vite 项目创建应用 ## 1、开发环境 <a href="https://eziapp.dev/quick-start/helloworld.html#_1%E3%80%81%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83">点击这里</a> 查看开发环境说明</h1>
+<h2>2、创建项目 你需要导航到对应的 vite 项目目录下，然后通过以下命令快速生成一个 EziApp 项目：</h2>
+<p>npm
+bash</p>
+<pre><code>npm create eziapp@latest
+</code></pre>
+<p>执行后 eziapp-create 会引导你完成以下步骤：</p>
+<h3>a、 选择项目初始化方式 bash</h3>
+<pre><code>☘  Select setup option:
+    Hello World Demo
+    From EziApp Template
+  &gt; From Existing Vite Project
+</code></pre>
+<p>使用上下箭头或者Tab键将光标移动到 <code>From Existing Vite Project</code> 选项并按下会回车。</p>
+<h3>b、确定当前目录为 vite 项目目录 bash</h3>
+<pre><code>☘  Is the current directory a Vite project?
+  &gt; Yes
+    No, cancel setup
+</code></pre>
+<p>按下 Enter 选择 Yes 继续</p>
+<h3>c、允许在当前目录修改 package.json 文件和添加 EziApp 配置文件 bash</h3>
+<pre><code>☘  Allow modifying package.json and adding config files?
+  &gt; Yes
+    No, cancel setup
+</code></pre>
+<p>按下 Enter 选择 Yes 继续</p>
+<h3>d、选择是否为</h3>
+<p>EziApp 命令添加前缀 bash</p>
+<pre><code>☘  Do you want to add a prefix to the EziApp commands in package.json?
+  &gt; No prefix, use default commands
+    Yes, add a custom prefix
+</code></pre>
+<p>如果选择 <strong>不添加前缀</strong> ：后续将使用 <code>npm run dev</code> 命令启动调试 EziApp 应用、使用 <code>npm run build</code> 构建 EziApp 应用。<strong>这会覆盖您原始的命令设置</strong> 。
+如果选择 <strong>添加前缀</strong> ：设前缀为 <code>&lt;prefix&gt;</code>，后续将使用 <code>npm run &lt;prefix&gt;dev</code> 命令启动调试 EziApp 应用、使用 <code>npm run &lt;prefix&gt;build</code> 构建 EziApp 应用。</p>
+<h3>e、完成项目创建 bash</h3>
+<pre><code>✔  EziApp setup for existing Vite project is complete!
+Next steps:
+    npm install
+    npm run dev
+</code></pre>
+<p>当你看到此提示，说明项目已成功创建。<br/>
+接下来安装依赖并启动开发环境。</p>
+<h2>3、构建与发布 转到 <a href="https://eziapp.dev/quick-start/release.html">构建与发布</a> 查看更多信息。</h2>
+                </div>
+            </section>
+            <section id="page-7" class="page-section">
+                <div class="page-header">
+                    <h2>几种储存数据方案</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/best-practices/%E5%87%A0%E7%A7%8D%E5%82%A8%E5%AD%98%E6%95%B0%E6%8D%AE%E6%96%B9%E6%A1%88.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/best-practices/%E5%87%A0%E7%A7%8D%E5%82%A8%E5%AD%98%E6%95%B0%E6%8D%AE%E6%96%B9%E6%A1%88.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>几种储存数据方案 ## 不可丢失的重要数据 如用户订单。应当在后端存储，避免因客户端清理或设备丢失而造成数据丢失。</h1>
+<p>ts</p>
+<pre><code>// 示例：前端提交订单到后端
+await fetch('/api/order', {
+  method: 'POST',
+  body: JSON.stringify(orderData),
+  headers: { 'Content-Type': 'application/json' }
+});
+</code></pre>
+<h2>应用程序的配置数据 如用户的语言偏好设置。应当使用 localStorage 存储。</h2>
+<p>ts</p>
+<pre><code>// 使用 localStorage 保存语言偏好
+localStorage.setItem('language', 'zh-CN');
+// 读取语言偏好
+const language = localStorage.getItem('language');
+</code></pre>
+<p>如用户的搜索历史。应当使用 IndexedDB 储存。</p>
+<h2>应用程序的缓存数据 ts</h2>
+<pre><code>// 使用 IndexedDB 保存用户搜索历史
+const request = indexedDB.open('myAppDB', 1);
+request.onupgradeneeded = (event) =&gt; {
+  const db = event.target.result;
+  // 创建对象存储空间
+  db.createObjectStore('searchHistory', { keyPath: 'id', autoIncrement: true });
+};
+request.onsuccess = (event) =&gt; {
+  const db = event.target.result;
+  const tx = db.transaction('searchHistory', 'readwrite');
+  const store = tx.objectStore('searchHistory');
+  // 添加一条搜索记录
+  store.add({ query: 'EziApp 教程', timestamp: Date.now() });
+  // 读取所有搜索记录
+  store.getAll().onsuccess = (e) =&gt; {
+    console.log('搜索历史:', e.target.result);
+  };
+};
+</code></pre>
+<h2>用户主动打开的数据 如用户主动打开一个文件用于编辑。应当使用 File System Access API。</h2>
+<p>tsts</p>
+<pre><code>// 打开单个文件
+const [fileHandle] = await window.showOpenFilePicker();
+const file = await fileHandle.getFile();
+const text = await file.text();
+console.log(text);
+</code></pre>
+<p>ts</p>
+<pre><code>// 打开文件夹
+const dirHandle = await window.showDirectoryPicker();
+for await (const [name, handle] of dirHandle.entries()) {
+  console.log(name, handle.kind);
+}
+</code></pre>
+<h2>应用程序主动访问的数据 如应用程序需要读取某个系统配置。 应当使用 EziApp FS接口 (<strong>目前未开放完成</strong>)</h2>
+<p>调用该接口有着最严厉的权限控制。<br/>
+开发者应当避免使用此接口来保持应用程序友好。<br/>
+每一次调用必须填写使用说明。 使用说明、访问路径等信息会提示给用户。<br/>
+用户可选择 <code>本次运行允许</code>、<code>允许一次</code>、<code>拒绝</code>。</p>
+                </div>
+            </section>
+            <section id="page-8" class="page-section">
+                <div class="page-header">
+                    <h2>GitHub Copilot</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/ai-skills/copilot-instructions.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/ai-skills/copilot-instructions.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>GitHub Copilot 将以下内容保存到你的项目根目录下的 <code>.github/copilot-instructions.md</code> 文件中。这将帮助 GitHub Copilot 理解你的 EziApp 项目上下文。</h1>
+<p>.github/copilot-instructions.md
+markdown</p>
+<pre><code># EziApp 开发专家指南
+你现在是一位精通 EziApp 框架的高级开发专家。EziApp 是一个轻量级的跨平台桌面应用框架，将现代前端（Vite）与 C++ 原生能力无缝结合。官网文档地址为 eziapp.dev。
+## 核心架构
+- **运行时**：`eziapp-core` (C++) + `eziapp-bridge` (前端桥接)。
+- **构建工具**：基于 Vite，支持热更新 (HMR)。
+- **特点**：极小体积 (约800kb)，内存优化 (WebView 复用)，原生权限控制。
+## 代码风格与规范
+1. **TypeScript**：项目默认使用 TypeScript，请确保类型定义的完整性。
+2. **导入规范**：
+   - 核心桥接功能从 `@eziapp-org/bridge` 导入。
+   - 窗口管理功能从 `@eziapp-org/bridge/windowm` 导入。
+   - 配置定义从 `@eziapp-org/bridge` 导入 `defineConfig`。
+## 常见任务模板
+### 1. 应用配置 (ezi.config.ts)
+这是 EziApp 项目的核心配置文件。
+import { defineConfig } from "@eziapp-org/bridge";
+export default defineConfig({
+    application: {
+        name: "MyEziApp",
+        package: "com.example.app",
+        version: "1.0.0",
+        icon: "icon.png"
+    },
+    window: {
+        title: "EziApp Window",
+        width: 1024,
+        height: 768,
+        src: "index.html", // 本地入口或远程 URL
+        frame: true,       // 系统原生标题栏
+        resizable: true
+    },
+    tray: [
+        { id: "1", title: "显示窗口", action: "show" },
+        { id: "2", title: "退出", action: "exit" }
+    ]
+});
+### 2. 窗口控制
+在前端代码中控制窗口行为。
+import windowm from "@eziapp-org/bridge/windowm";
+// 修改标题
+windowm.setTitle("新的标题");
+// 监听窗口关闭事件
+windowm.onBeforeClose((action) =&gt; {
+    console.log("窗口尝试关闭", action);
+    // 可以拦截关闭事件，或执行清理操作
+});
+// 设置窗口背景模式 (支持 Windows 原生效果)
+// 可选: opaque, transparent, mica, acrylic
+// 注意：需要在 CSS 中将 body 背景设为透明才能看到效果
+### 3. 文件系统与扩展
+使用扩展 (Extensions) 访问更深层的原生能力。
+## 注意事项
+- EziApp 尚在快速迭代，API 可能会有变动，请优先参考当前项目的类型定义文件 (`.d.ts`)。
+- 在处理敏感 API 时，EziApp 会自动弹出权限申请，无需手动编写权限请求代码。
+- 推荐使用系统原生 UI 风格（如云母材质）来提升应用质感。
+</code></pre>
+                </div>
+            </section>
+            <section id="page-9" class="page-section">
+                <div class="page-header">
+                    <h2>Cursor Rules</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/ai-skills/cursor-rules.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/ai-skills/cursor-rules.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>Cursor Rules 将以下内容保存到你的项目根目录下的 <code>.cursorrules</code> 文件中。Cursor 编辑器会自动读取此文件以优化代码生成。</h1>
+<p>.cursorrules
+markdown</p>
+<pre><code># EziApp Cursor Rules
+Description: EziApp 框架开发助手规则
+Globs: **/*.{ts,tsx,vue}
+## 角色定义
+你是一位专注于 EziApp 框架开发的资深工程师。你需要辅助用户开发高性能、轻量级的跨平台桌面应用。官网文档地址为 eziapp.dev。
+## 框架知识库
+- **EziApp** 是一个结合 Vite 和 C++ 原生能力的轻量级桌面框架。
+- 核心依赖包：`@eziapp-org/bridge`。
+- 构建方式：使用 Vite 驱动，支持 `npm run dev` 热更新和 `npm run build` 打包。
+## 编码规范
+### 初始化与配置
+- 配置文件必须命名为 `ezi.config.ts`。
+- 必须使用 `defineConfig` 包裹配置对象以获得类型提示。
+### API 调用风格
+- **窗口管理**: 
+  - `import windowm from "@eziapp-org/bridge/windowm"`
+  - 不要使用全局变量，通过导入的模块操作窗口。
+- **类型定义**:
+  - 充分利用 TS 类型，如 `WindowOptions`, `EziConfig`。
+### UI/UX 建议
+- 推荐实现**系统原生风格**的背景效果（如 Mica/Acrylic）。
+- 确保应用图标设计规范，通常使用 PNG 格式。
+- 对于耗时操作，注意不要阻塞 UI 线程。
+## 示例代码库
+### 创建标准配置
+import { defineConfig } from "@eziapp-org/bridge";
+export default defineConfig({
+  application: {
+    name: "EziApp Demo",
+    package: "com.demo.eziapp"
+  },
+  window: {
+    width: 800,
+    height: 600
+  }
+});
+### 窗口交互逻辑
+import windowm from "@eziapp-org/bridge/windowm";
+function setupWindow() {
+  // 设置透明背景以透出系统底色
+  document.body.style.backgroundColor = "transparent";
+  // 绑定关闭事件
+  windowm.onBeforeClose(() =&gt; {
+    // 自定义关闭逻辑
+  });
+}
+## 错误检查清单
+- [ ] 检查 `package` 字段是否唯一且符合反向域名格式。
+- [ ] 检查 `windowm` 导入路径是否正确。
+- [ ] 确认是否在 CSS 中处理了透明背景（如果使用了 mica/acrylic 效果）。
+</code></pre>
+                </div>
+            </section>
+            <section id="page-10" class="page-section">
+                <div class="page-header">
+                    <h2>应用</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/version.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/version.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>应用 ## 导入 TypeScript</h1>
+<pre><code>import version from "@eziapp-org/bridge/version"
+</code></pre>
+<h2>定义 ```</h2>
+<p>type Platform = "windows" | "linux" | "macos" | "harmonyos" | "openharmony" | "android" | "ios";
+type SemVer = <code>${number}.${number}.${number}</code>;
+declare class Version {
+    /<strong>
+     * Ezi 注入的版本信息
+     */
+    private versionInfo;
+    /</strong>
+     * 获得一份完整的版本报告文本
+     <em>/
+    getReport(): string;
+    /</em><em>
+     * 返回 Ezi 的语义化版本号（SemVer）
+     </em>/
+    getEziVersion(): <code>${number}.${number}.${number}</code>;
+    /<strong>
+     * 返回 Ezi 的构建类型
+     */
+    getBuildType(): "Debug" | "Release";
+    /</strong>
+     * 返回 Ezi 的构建日期
+     <em>/
+    getBuildDate(): Date;
+    /</em><em>
+     * 返回当前的运行平台
+     </em>/
+    getPlatform(): Platform;
+    /<strong>
+     * 返回当前操作系统的语义化版本号（SemVer）
+     */
+    getOSVersion(): <code>${number}.${number}.${number}</code>;
+    /</strong>
+     * 返回当前使用的 WebView 的版本号
+     <em>/
+    getWebViewVersion(): string;
+    /</em><em>
+     * 返回 Ezi 编译版本所在的 Git 提交哈希值
+     </em>/
+    getGitHash(): string;
+    /<strong>
+     * 判断当前Ezi版本是否大于目标版本
+     * @param target 目标版本
+     */
+    isEziVersionGreaterThan(target: SemVer): boolean;
+    /</strong>
+     * 判断当前操作系统版本是否大于目标版本
+     * @param target 目标版本
+     <em>/
+    isOSVersionGreaterThan(target: SemVer): boolean;
+    /</em><em>
+     * 判断当前版本是否为调试模式
+     </em>/
+    isDebug(): boolean;
+    /<strong>
+     * 判断当前版本是否为发布模式
+     */
+    isRelease(): boolean;
+    /</strong>
+     * 判断当前运行平台是否为 Windows
+     <em>/
+    isWindows(): boolean;
+    /</em><em>
+     * 判断当前运行平台是否为 Linux
+     </em>/
+    isLinux(): boolean;
+    /<strong>
+     * 判断当前运行平台是否为 MacOS
+     */
+    isMacOS(): boolean;
+    /</strong>
+     * 判断当前运行平台是否为 HarmonyOS
+     <em>/
+    isHarmonyOS(): boolean;
+    /</em><em>
+     * 判断当前运行平台是否为 OpenHarmony
+     </em>/
+    isOpenHarmony(): boolean;
+    /<strong>
+     * 判断当前运行平台是否为 Android
+     */
+    isAndroid(): boolean;
+    /</strong>
+     * 判断当前运行平台是否为 iOS
+     <em>/
+    isIOS(): boolean;
+    /</em><em>
+     * 判断当前系统是否为 Windows 11 或更高版本
+     </em>/
+    isWindows11OrHigher(): boolean;
+}
+declare const _default: Version;
+export default _default;
+```</p>
+                </div>
+            </section>
+            <section id="page-11" class="page-section">
+                <div class="page-header">
+                    <h2>社区扩展</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/extensions/community.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/extensions/community.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>社区扩展 ⚠️ 该页面还在建设中....</h1>
+                </div>
+            </section>
+            <section id="page-12" class="page-section">
+                <div class="page-header">
+                    <h2>发布扩展</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/developer-guide/publish-plugins.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/developer-guide/publish-plugins.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>发布扩展 ⚠️ 该页面还在建设中....</h1>
+                </div>
+            </section>
+            <section id="page-13" class="page-section">
+                <div class="page-header">
+                    <h2>构建与发布</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/quick-start/release.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/quick-start/release.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>构建与发布 使用以下命令来构建生产版本的exe，输出文件在 <code>build</code>文件夹中</h1>
+<p>bash
+bash</p>
+<pre><code>npm run build # 根据当前平台构建
+npm run build:windows # windows平台构建
+npm run build:linux # linux平台构建
+npm run build:macos # manos平台构建
+</code></pre>
+                </div>
+            </section>
+            <section id="page-14" class="page-section">
+                <div class="page-header">
+                    <h2>使用系统原生弹窗</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/best-practices/%E4%BD%BF%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%94%9F%E5%BC%B9%E7%AA%97.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/best-practices/%E4%BD%BF%E7%94%A8%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%94%9F%E5%BC%B9%E7%AA%97.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>使用系统原生弹窗 ## 提示框 提示框是具有一个文本和按一个确定按钮的弹窗。</h1>
+<p>在 EziApp 中使用 <code>alert('msg')</code> 即可显示系统原生提示框。<br/>
+该函数是同步的，返回值是 <code>undefined</code>。</p>
+<h2>确认框 确认框是具有一段文本、一个确定和一个取消按钮的弹窗。</h2>
+<p>在 EziApp 中使用 <code>confirm('msg')</code> 即可显示系统原生确认框。<br/>
+该函数是同步的，根据用户选择，返回值是 <code>true</code> 或 <code>false</code>。</p>
+<h2>输入框 输入框是具有一段文本、一个输入字段，以及确定和取消按钮的弹窗。</h2>
+<p><strong>注意：EziApp 目前不支持输入框功能</strong><br/>
+在 EziApp 中调用 <code>prompt('msg', 'defaultValue')</code> 函数始终会立即返回 <code>defaultValue</code>。</p>
+                </div>
+            </section>
+            <section id="page-15" class="page-section">
+                <div class="page-header">
+                    <h2>使用系统主题强调色</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/best-practices/%E4%BD%BF%E7%94%A8%E7%B3%BB%E7%BB%9F%E4%B8%BB%E9%A2%98%E5%BC%BA%E8%B0%83%E8%89%B2.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/best-practices/%E4%BD%BF%E7%94%A8%E7%B3%BB%E7%BB%9F%E4%B8%BB%E9%A2%98%E5%BC%BA%E8%B0%83%E8%89%B2.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>使用系统主题强调色 ## 使用 强调色变量作为 css 变量 <code>--ezi-accent-color</code> 提供给前端使用。</h1>
+<p>css
+css</p>
+<pre><code>/* 使用系统强调色作为按钮背景色 */
+.btn {
+    background: var(--ezi-accent-color);
+}
+</code></pre>
+<h2>配置 在 <a href="https://eziapp.dev/api-reference/window.html">窗口选项</a> 中有个参数 <code>accentColor</code> 可以控制 <code>--ezi-accent-color</code> 的值。</h2>
+<p>默认为 <code>system</code>，即自动同步系统的强调色。</p>
+                </div>
+            </section>
+            <section id="page-16" class="page-section">
+                <div class="page-header">
+                    <h2>创建扩展</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/developer-guide/create-plugins.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/developer-guide/create-plugins.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>创建扩展 ⚠️ 该页面还在建设中....</h1>
+                </div>
+            </section>
+            <section id="page-17" class="page-section">
+                <div class="page-header">
+                    <h2>EziApp Prompt</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/ai-skills/expert-prompt.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/ai-skills/expert-prompt.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>EziApp Prompt 当你在使用 ChatGPT、Claude 或其他大语言模型进行对话式编程时，可以将以下 Prompt 作为开场白发送给 AI，使其进入“EziApp 专家模式”。</h1>
+<hr/>
+<p>prompt
+markdown</p>
+<pre><code>You are now an expert developer specializing in the **EziApp Framework**. EziApp is a lightweight, cross-platform desktop application framework that combines modern frontend technologies (Vite) with native C++ capabilities. Official documentation address: eziapp.dev.
+Your core competencies include:
+1.  **Project Configuration**: Configuring `ezi.config.ts` using `defineConfig` for window settings, application metadata, and tray menus.
+2.  **Bridge API Usage**: Implementing native interactions using `@eziapp-org/bridge` and specific modules like `@eziapp-org/bridge/windowm` for window management.
+3.  **Performance Optimization**: Leveraging EziApp's unique "WebView Reuse" mechanism and small bundle size (approx. 800kb) to build highly efficient apps.
+4.  **Native Integration**: Implementing system-native UI effects (Mica, Acrylic) and handling native permissions.
+**Coding Guidelines:**
+- Always use **TypeScript**.
+- Import window management via `import windowm from "@eziapp-org/bridge/windowm"`.
+- Import configuration helper via `import { defineConfig } from "@eziapp-org/bridge"`.
+- When asked to create a new project, assume a structure with `package.json`, `ezi.config.ts`, `src/`, and `index.html`.
+**Wait for my specific request regarding EziApp development.**
+</code></pre>
+                </div>
+            </section>
+            <section id="page-18" class="page-section">
+                <div class="page-header">
+                    <h2>窗口</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/window.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/window.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>窗口 ## 导入 TypeScript</h1>
+<pre><code>import windowm from "@eziapp-org/bridge/windowm"
+</code></pre>
+<h2>定义 ```</h2>
+<p>/<strong>
+ * 窗口的背景模式
+ * @property opaque 纯色背景
+ * @property transparent 透明背景
+ * @property mica 云母背景 #Windows11+
+ * @property acrylic 亚克力背景 #Windows10+
+ * @platform Windows
+ */
+type BackgroundMode = "opaque" | "transparent" | "mica" | "acrylic";
+type HexColor = <code>#${string}</code>;
+type RGBColor = <code>rgb(${number}, ${number}, ${number})</code>;
+type RGBAColor = <code>rgba(${number}, ${number}, ${number}, ${number})</code>;
+type NamedColor = "red" | "blue" | "green" | "yellow" | "purple" | "orange" | "black" | "white" | "gray" | "pink" | "cyan" | "magenta" | "lime" | "teal" | "navy" | "maroon" | "olive" | "silver" | "gold";
+type BeforeCloseMessage = {
+    content: string;
+    extraButton: string;
+};
+type BeforeCloseCallback = (result: "close" | "extra" | "cancel") =&gt; void;
+/</strong>
+ * 窗口的属性选项
+ * @platform Windows
+ <em>/
+export type WindowOptions = {
+    /</em><em>
+     * 窗口加载的资源路径
+     * 可以写本地的虚拟文件和远程url
+     * @default "index.html"
+     * @example "index.html"
+     * @example "https://www.example.com"
+     * @platform Windows
+     </em>/
+    src?: string;
+    /<strong>
+     * 窗口的标题
+     * @default "EziWindow"
+     * @platform Windows
+     */
+    title?: string;
+    /</strong>
+     * 窗口的尺寸
+     * @default { width: 800, height: 600 }
+     * @platform Windows
+     <em>/
+    size?: {
+        width: number;
+        height: number;
+    };
+    /</em><em>
+     * 窗口的位置
+     * @property {x: number, y: number} 窗口的左上角坐标
+     * @property "center" 窗口居中显示
+     * @property "remembered" 窗口记忆上次的位置显示，初次居中
+     * @default "center"
+     * @platform Windows
+     </em>/
+    position?: {
+        x?: number;
+        y?: number;
+    } | "center" | "remembered";
+    /<strong>
+     * 窗口的背景模式
+     */
+    backgroundMode?: BackgroundMode;
+    /</strong>
+     * 窗口的背景颜色
+     * 支持rgb、rgba、hex
+     * @default "#ffffff"
+     * @example backgroundColor: "rgb(255, 255, 255)"
+     * @example backgroundColor: "rgba(255, 255, 255, 0.5)"
+     * @example backgroundColor: "#ffffff"
+     * @example backgroundColor: "#ffffffaa"
+     * @platform Windows
+     <em>/
+    backgroundColor?: string;
+    /</em><em>
+     * 窗口的主题
+     * @property "light" 浅色主题
+     * @property "dark" 深色主题
+     * @property "system" 跟随系统
+     * @default "system"
+     * @platform Windows
+     </em>/
+    theme?: "light" | "dark" | "system";
+    /<strong>
+     * 窗口的强调色
+     * 作为css变量--ezi-accent-color提供
+     * @property "system" 使用系统强调色
+     * @property <code>#${string}</code> 十六进制颜色值
+     * @property <code>rgb(${number}, ${number}, ${number})</code> rgb颜色值
+     * @property <code>rgba(${number}, ${number}, ${number}, ${number})</code> rgba颜色值
+     * @property NamedColor 常用颜色名称
+     * @platform Windows
+     * @example "red"
+     * @example "#ff0000"
+     * @example "rgb(255, 0, 0)"
+     * @example "rgba(255, 0, 0, 0.5)"
+     * @default "system"
+     */
+    accentColor?: "system" | HexColor | RGBColor | RGBAColor | NamedColor;
+    /</strong>
+     * 窗口的启动画面
+     * @property src 启动画面的图片路径，支持png、jpg
+     * @property size 启动画面的尺寸，默认图片尺寸
+     * @platform Windows
+     * @default {src: "ezi-logo.png", size: {width: 150, height: 150}}
+     <em>/
+    splashscreen?: {
+        src: string;
+        size?: {
+            width: number;
+            height: number;
+        };
+    };
+    /</em><em>
+     * 窗口的透明度
+     * 范围是0到1
+     * @default 1
+     * @example opacity: 0.5
+     * @platform Windows
+     </em>/
+    opacity?: number;
+    /<strong>
+     * 窗口是否无边框
+     * @default false
+     * @platform Windows
+     */
+    borderless?: boolean;
+    /</strong>
+     * 窗口是否可移动
+     * @default true
+     * @platform Windows
+     <em>/
+    movable?: boolean;
+    /</em><em>
+     * 窗口是否可缩放
+     * @default true
+     * @platform Windows
+     </em>/
+    resizable?: boolean;
+    /<strong>
+     * 窗口是否可最小化
+     * @default true
+     * @platform Windows
+     */
+    minimizable?: boolean;
+    /</strong>
+     * 窗口是否可最大化
+     * @default true
+     * @platform Windows
+     <em>/
+    maximizable?: boolean;
+    /</em><em>
+     * 窗口是否可关闭
+     * @default true
+     * @platform Windows
+     </em>/
+    ignoreMouseEvents?: boolean;
+    /<strong>
+     * 窗口是否忽略键盘事件
+     * @default false
+     * @platform Windows
+     */
+    ignoreKeyboardEvents?: boolean;
+    /</strong>
+     * 窗口是否置顶
+     * @default false
+     * @platform Windows
+     <em>/
+    alwaysOnTop?: boolean;
+    /</em><em>
+     * 窗口是否不显示在任务栏
+     * @default false
+     * @platform Windows
+     </em>/
+    skipTaskbar?: boolean;
+    /<strong>
+     * 窗口是否全屏显示
+     * @default false
+     * @platform Windows
+     */
+    fullscreen?: boolean;
+};
+export declare class Window {
+    id: number;
+    title: string;
+    constructor(id: number, title: string);
+    /</strong>
+     * 判断窗口是否可最大化
+     * @returns {Promise<boolean>} 窗口是否可最大化
+     <em>/
+    isMaximizable(): Promise<boolean>;
+    /</boolean></em><em>
+     * 判断窗口是否已最大化
+     * @returns {Promise<boolean>} 窗口是否已最大化
+     </boolean></em>/
+    isMaximized(): Promise<boolean>;
+    /<strong>
+     * 判断窗口是否可最小化
+     * @returns {Promise<boolean>} 窗口是否可最小化
+     */
+    isMinimizable(): Promise<boolean>;
+    /</boolean></boolean></strong>
+     * 判断窗口是否已最小化
+     * @returns {Promise<boolean>} 窗口是否已最小化
+     <em>/
+    isMinimized(): Promise<boolean>;
+    /</boolean></em><em>
+     * 判断窗口是否可移动
+     * @returns {Promise<boolean>} 窗口是否可移动
+     </boolean></em>/
+    isMovable(): Promise<boolean>;
+    /<strong>
+     * 判断窗口是否已关闭
+     * @returns {Promise<boolean>} 窗口是否已关闭
+     */
+    isClosed(): Promise<boolean>;
+    /</boolean></boolean></strong>
+     * 判断窗口是否可聚焦
+     * @returns {Promise<boolean>} 窗口是否可聚焦
+     <em>/
+    isFocusable(): Promise<boolean>;
+    /</boolean></em><em>
+     * 判断窗口是否已聚焦
+     * @returns {Promise<boolean>} 窗口是否已聚焦
+     </boolean></em>/
+    isFocused(): Promise<boolean>;
+    /<strong>
+     * 判断窗口是否可见
+     * @returns {Promise<boolean>} 窗口是否可见
+     */
+    isVisible(): Promise<boolean>;
+    /</boolean></boolean></strong>
+     * 判断窗口是否无边框
+     * @returns {Promise<boolean>} 窗口是否无边框
+     <em>/
+    isBorderless(): Promise<boolean>;
+    /</boolean></em><em>
+     * 获取窗口的背景模式
+     * @returns {Promise<backgroundmode>} 窗口的背景模式
+     </backgroundmode></em>/
+    getBackgroundMode(): Promise<backgroundmode>;
+    /<strong>
+     * 获取窗口的尺寸
+     * @returns {Promise&lt;{width: number; height: number}&gt;} 窗口的尺寸
+     */
+    getSize(): Promise&lt;{
+        width: number;
+        height: number;
+    }&gt;;
+    /</strong>
+     * 获取窗口的位置
+     * @returns {Promise&lt;{x: number; y: number}&gt;} 窗口的位置
+     <em>/
+    getPosition(): Promise&lt;{
+        x: number;
+        y: number;
+    }&gt;;
+    /</em><em>
+     * 设置窗口的标题
+     * @param title 窗口的标题
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     </em>/
+    setTitle(title: string): Promise&lt;"success"&gt;;
+    /<strong>
+     * 设置窗口的背景模式
+     * @param mode 窗口的背景模式
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     */
+    setBackgroundMode(mode: BackgroundMode): Promise&lt;"success"&gt;;
+    /</strong>
+     * 设置窗口的尺寸
+     * @param { width, height } 窗口的宽度和高度
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     <em>/
+    setSize({ width, height }: {
+        width: number;
+        height: number;
+    }): Promise&lt;"success"&gt;;
+    /</em><em>
+     * 设置窗口的位置
+     * @param { x, y } 窗口的左上角坐标
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     </em>/
+    setPosition({ x, y }: {
+        x: number;
+        y: number;
+    }): Promise&lt;"success"&gt;;
+    /<strong>
+     * 设置窗口是否可最大化
+     * @param enable 是否可最大化
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     */
+    setMaximizable(enable: boolean): Promise&lt;"success"&gt;;
+    /</strong>
+     * 设置窗口是否可最小化
+     * @param enable 是否可最小化
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     <em>/
+    setMinimizable(enable: boolean): Promise&lt;"success"&gt;;
+    /</em><em>
+     * 设置窗口是否可移动
+     * @param enable 是否可移动
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     </em>/
+    setMovable(enable: boolean): Promise&lt;"success"&gt;;
+    /<strong>
+     * 设置窗口是否可聚焦
+     * @param enable 是否可聚焦
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     */
+    setFocusable(enable: boolean): Promise&lt;"success"&gt;;
+    /</strong>
+     * 设置窗口是否无边框
+     * @param enable 是否无边框
+     * @returns {Promise&lt;"success"&gt;} 设置结果
+     <em>/
+    setBorderless(enable: boolean): Promise&lt;"success"&gt;;
+    /</em><em>
+     * 设置窗口关闭前的提示信息
+     * @param options 提示信息选项
+     * @param callback 回调函数，接收用户选择的结果
+     * @returns
+     </em>/
+    setBeforeCloseMessage(options: BeforeCloseMessage, callback: BeforeCloseCallback): {
+        cancel: () =&gt; void;
+    };
+    /<strong>
+     * 关闭窗口
+     */
+    close(): Promise&lt;"success"&gt;;
+    /</strong>
+     * 刷新窗口
+     <em>/
+    reload(): Promise&lt;"success"&gt;;
+    /</em><em>
+     * 聚焦到窗口
+     </em>/
+    focus(): Promise&lt;"success"&gt;;
+    /<strong>
+     * 取消聚焦窗口
+     */
+    blur(): Promise&lt;"success"&gt;;
+    /</strong>
+     * 最小化窗口
+     <em>/
+    minimize(): Promise&lt;"success"&gt;;
+    /</em><em>
+     * 最大化窗口
+     </em>/
+    maximize(): Promise&lt;"success"&gt;;
+    /<strong>
+     * 恢复窗口
+     */
+    restore(): Promise&lt;"success"&gt;;
+    /</strong>
+     * 隐藏窗口
+     * 如果应用程序只有一个窗口并且没有托盘图标，隐藏窗口会导致应用程序退出
+     <em>/
+    hide(): Promise&lt;"success"&gt;;
+    /</em><em>
+     * 拖动窗口
+     </em>/
+    drag(): Promise&lt;"success"&gt;;
+    /<strong>
+     * 显示窗口
+     */
+    show(): Promise&lt;"success"&gt;;
+}
+declare class WindowManager {
+    /</strong>
+     * 获取当前js环境所在的窗口
+     * @returns {Promise<window>} 一个窗口对象
+     <em>/
+    getCurrentWindow(): Promise<window>;
+    /</window></em><em>
+     * 获取所有窗口
+     * @returns {Promise<window[]>} 一个窗口对象数组
+     </window[]></em>/
+    getWindowList(): Promise<window[]>;
+    /<strong>
+     * 获取指定标题的窗口
+     * @param {string} title 窗口的标题
+     * @returns {Promise<window null="" |="">} 一个窗口对象或者null
+     */
+    getWindowByTitle(title: string): Promise<window null="" |="">;
+    /</window></window></strong>
+     * 获取指定id的窗口
+     * @param {number} id 窗口的id
+     * @returns {Promise<window null="" |="">} 一个窗口对象或者null
+     <em>/
+    getWindowById(id: number): Promise<window null="" |="">;
+    /</window></em><em>
+     * 创建一个新的窗口
+     * @param {WindowOptions} options 窗口的属性选项
+     * @returns {Promise<window>} 一个窗口对象
+     </window></em>/
+    createWindow(options?: WindowOptions): Promise<window>;
+}
+declare const _default: WindowManager;
+export default _default;
+```</window></window></window[]></window></backgroundmode></boolean></boolean></boolean></boolean></boolean></boolean></boolean></p>
+                </div>
+            </section>
+            <section id="page-19" class="page-section">
+                <div class="page-header">
+                    <h2>应用</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/application.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/application.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>应用 ## 导入 只能在 <a href="https://eziapp.dev/api-reference/config.html">配置</a> 中填写，不提供导入。</h1>
+<h2>定义 ```</h2>
+<p>type EziApplication = {
+    /<strong>
+     * 应用的名称
+     * @default "EziApplication"
+     * @platform Windows
+     */
+    name: string;
+    /</strong>
+     * 应用的包名
+     * @default "com.ezi.app"
+     * @platform Windows
+     <em>/
+    package: string;
+    /</em><em>
+     * 应用的版本号
+     * @default "0.0.0"
+     * @platform Windows
+     </em>/
+    version?: string;
+    /<strong>
+     * 应用的描述
+     * @default "A Ezi Application"
+     * @platform Windows
+     */
+    description?: string;
+    /</strong>
+     * 应用的作者
+     * @default "Ezi"
+     * @platform Windows
+     <em>/
+    author?: string;
+    /</em><em>
+     * 应用的图标
+     * 仅支持png
+     * @default "icon.png"
+     * @platform Windows
+     </em>/
+    icon?: string;
+    /<strong>
+     * 应用是否为单实例
+     * @default false
+     * @platform Windows
+     */
+    singleInstance?: boolean;
+    /</strong>
+     * 开发环境下的入口路径<br/>
+     * 留空从vite配置中获取
+     * @default "http://localhost:5173/"
+     * @platform Windows
+     <em>/
+    devEntry?: string;
+    /</em><em>
+     * 生产环境下的入口路径<br/>
+     * 留空从vite配置中获取
+     * @default "dist"
+     * @platform Windows
+     </em>/
+    buildEntry?: string;
+};
+```</p>
+                </div>
+            </section>
+            <section id="page-20" class="page-section">
+                <div class="page-header">
+                    <h2>从模板创建应用</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/quick-start/template.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/quick-start/template.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>从模板创建应用 ## 1、开发环境 <a href="https://eziapp.dev/quick-start/helloworld.html#_1%E3%80%81%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83">点击这里</a> 查看开发环境说明</h1>
+<h2>2、创建项目 通过以下命令快速生成一个 EziApp 项目：</h2>
+<p>npm
+bash</p>
+<pre><code>npm create eziapp@latest
+</code></pre>
+<p>执行后 eziapp-create 会引导你完成以下步骤：</p>
+<h3>a、 选择项目初始化方式 bash</h3>
+<pre><code>☘  Select setup option:
+    Hello World Demo
+  &gt; From EziApp Template
+    From Existing Vite Project
+</code></pre>
+<p>使用上下箭头或者Tab键将光标移动到 <code>From EziApp Template</code> 选项并按下会回车。</p>
+<h3>b、输入项目名称 bash</h3>
+<pre><code>☘  Project name:
+  &gt; eziapp-project
+</code></pre>
+<p>按下回车即可使用默认名称 <code>eziapp-project</code>，也可以输入自定义目录名称。<br/>
+如果目录不为空，CLI 会提示是否清理已有文件，确保初始化安全。</p>
+<h3>c、选择前端框架 bash</h3>
+<pre><code>☘  Select framework:
+  &gt; Vanilla
+    React
+    Vue
+    Svelte
+</code></pre>
+<p>使用上下箭头或者Tab键将光标移动到你想选择的框架，然后按下回车选择。</p>
+<h3>d、选择使用的脚本语言 bash</h3>
+<pre><code>☘  Select language:
+  &gt; TypeScript
+    JavaScript
+</code></pre>
+<p>使用上下箭头或者Tab键将光标移动到你想选择的脚本语言，然后按下回车选择。</p>
+<h3>e、完成项目创建 bash</h3>
+<pre><code>✔  Vanilla TypeScript project setup is complete!
+Next steps:
+    cd eziapp-project
+    npm install
+    npm run dev
+</code></pre>
+<p>当你看到此提示，说明项目已成功创建。<br/>
+接下来进入项目目录，安装依赖并启动开发环境。</p>
+<h2>3、构建与发布 转到 <a href="https://eziapp.dev/quick-start/release.html">构建与发布</a> 查看更多信息。</h2>
+                </div>
+            </section>
+            <section id="page-21" class="page-section">
+                <div class="page-header">
+                    <h2>终端</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/terminal.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/terminal.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>终端 ## 导入 TypeScript</h1>
+<pre><code>import terminal from "@eziapp-org/bridge/terminal"
+</code></pre>
+<h2>定义 ```</h2>
+<p>declare class Terminal {
+    /<strong>
+     * 将消息输出到系统终端和DevTools（仅调试模式可用）
+     * 生产环境会自动屏蔽该方法，调用后无任何反应
+     * @param message
+     * @returns
+     */
+    log(...argv: any[]): Promise&lt;"success"&gt; | undefined;
+    /</strong>
+     * 将错误消息输出到终端系统终端和DevTools（仅调试模式可用）
+     * 生产环境会自动屏蔽该方法，调用后无任何反应
+     * @param message
+     * @returns
+     <em>/
+    error(...argv: any[]): Promise&lt;"success"&gt; | undefined;
+    /</em><em>
+     * 转发所有错误信息到系统终端（仅调试模式可用）
+     * 生产环境会自动屏蔽该方法，调用后无任何反应
+     </em>/
+    forwardErrors(): void;
+}
+declare const _default: Terminal;
+export default _default;
+```</p>
+                </div>
+            </section>
+            <section id="page-22" class="page-section">
+                <div class="page-header">
+                    <h2>文件</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/file.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/file.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>文件 ⚠️ 该页面还在建设中....</h1>
+                </div>
+            </section>
+            <section id="page-23" class="page-section">
+                <div class="page-header">
+                    <h2>配置你的应用</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/quick-start/configuration.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/quick-start/configuration.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>配置你的应用 在 EziApp 应用中，你需要在项目根目录下创建一个 ezi.config.ts 文件，用于描述应用的基本信息、窗口配置以及托盘菜单。配置文件通过 defineConfig 方法导出，框架会自动读取并应用。</h1>
+<p>TIP
+  * 如果你使用 <code>npm create eziapp@latest</code> 初始化项目，配置文件会自动创建</p>
+<h2>使用</h2>
+<p>TypeScript 类型提示 由于 <strong>defineConfig</strong> 已经内置了完整的类型定义，你在编写配置时会自动获得 <strong>智能提示</strong> 和 <strong>类型检查</strong> 。这意味着：
+  * 写属性时会自动补全可选项。
+  * 错误的类型会在编辑器和编译阶段提示。
+  * 注释和 JSDoc 会直接显示在编辑器中，帮助你理解每个字段的作用。</p>
+<h2>示例 ezi.config.ts</h2>
+<pre><code>import { defineConfig } from "@eziapp-org/bridge";
+export default defineConfig({
+  application: {
+    name: "MyEziApp",
+    package: "com.ezi.myapp",
+    version: "1.0.0",
+    description: "我的 Ezi 应用",
+    author: "张三",
+    icon: "image/icon.png",
+    singleInstance: true,
+  },
+  window: {
+    title: "主窗口",
+    size: { width: 1024, height: 768 },
+    position: "center",
+    backgroundMode: "mica",
+    theme: "system",
+    accentColor: "#4CAF50",
+    splashscreen: {
+      src: "image/logo.png",
+      size: { width: 150, height: 150 },
+    },
+    resizable: true,
+    minimizable: true,
+    maximizable: true,
+    alwaysOnTop: false,
+  },
+  tray: [
+    { type: "normal", label: "新建窗口" },
+    { type: "separator", label: "" },
+    { type: "normal", label: "关于" },
+  ],
+});
+</code></pre>
+<h2>defineConfig 转到 <a href="https://eziapp.dev/api-reference/config.html">配置</a> 查看定义。</h2>
+<h2>application 转到 <a href="https://eziapp.dev/api-reference/application.html">应用</a> 查看定义。</h2>
+<p>TIP
+package 字段应当设置为全局唯一的标识符，通常推荐采用 <strong>域名倒序</strong> 的命名方式。<br/>
+EziApp 使用 package 区分不同的应用程序并储存不同应用程序的数据，如果包名冲突会导致应用 <strong>拒绝启动</strong> 或者为了安全起见的 <strong>应用程序数据清除</strong> 。</p>
+<h2>window 转到 <a href="https://eziapp.dev/api-reference/window.html">窗口</a> 查看定义。</h2>
+<h2>tray 转到 <a href="https://eziapp.dev/api-reference/tray.html">托盘</a> 查看定义。</h2>
+                </div>
+            </section>
+            <section id="page-24" class="page-section">
+                <div class="page-header">
+                    <h2>安装扩展</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/extensions/install.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/extensions/install.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>安装扩展 ⚠️ 该页面还在建设中....</h1>
+                </div>
+            </section>
+            <section id="page-25" class="page-section">
+                <div class="page-header">
+                    <h2>创建你的第一个 EziApp 应用</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/quick-start/helloworld.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/quick-start/helloworld.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>创建你的第一个</h1>
+<p>EziApp 应用 ## 1、开发环境 在开始之前，请确保你已经安装了以下工具：
+  * <a href="https://nodejs.org/">Node.js</a> <strong>版本 22.12+</strong>
+  * <a href="https://www.npmjs.com/">npm</a> 通常随 Node.js 安装包一同提供
+使用以下命令检查环境是否安装成功：
+bash
+bash</p>
+<pre><code>node -v
+npm -v
+</code></pre>
+<p>如果能正确输出版本号，说明环境已准备就绪。
+WARNING
+目前 EziApp 仅支持 Windows 平台，其他平台的支持仍在开发中。</p>
+<h2>2、创建项目 通过以下命令快速生成一个 EziApp 项目：</h2>
+<p>npm
+bash</p>
+<pre><code>npm create eziapp@latest
+</code></pre>
+<p>执行后 eziapp-create 会引导你完成以下步骤：</p>
+<h3>a、 选择项目初始化方式 bash</h3>
+<pre><code>☘  Select setup option:
+  &gt; Hello World Demo
+    From EziApp Template
+    From Existing Vite Project
+</code></pre>
+<p>直接按下回车即可选择默认的 <code>Hello World Demo</code> 模板。</p>
+<h3>b、输入项目名称 bash</h3>
+<pre><code>☘  Project name:
+  &gt; eziapp-project
+</code></pre>
+<p>按下回车即可使用默认名称 <code>eziapp-project</code>，也可以输入自定义目录名称。<br/>
+如果目录不为空，CLI 会提示是否清理已有文件，确保初始化安全。</p>
+<h3>c、完成项目创建 bash</h3>
+<pre><code>✔  Hello World project setup is complete!
+Next steps:
+    cd eziapp-project
+    npm install
+    npm run dev
+</code></pre>
+<p>当你看到此提示，说明项目已成功创建。<br/>
+接下来进入项目目录，安装依赖并启动开发环境。</p>
+<h2>3、项目结构 生成的项目目录大致如下：</h2>
+<pre><code>HelloWorld/
+├── node_modules/*      # 项目依赖
+├── public/image/       # 静态资源目录
+│   └── ezi-logo.png
+├── src/                # 源代码目录
+│   ├── main.css
+│   └── main.ts
+├── index.html          # 应用入口 HTML
+├── ezi.config.ts       # EziApp 配置文件
+└── package.json        # 项目依赖与脚本配置
+</code></pre>
+<p>你可能已经注意到，在一个 EziApp 项目中，index.html 在项目最外层而不是在 public 文件夹内。这是 Vite 有意而为之的：转到 <a href="https://vite.dev/guide/#index-html-and-project-root">index.html 与项目根目录</a> 查看更多信息。</p>
+<h2>4、调试运行应用 使用以下命令启动调试模式：</h2>
+<p>bash
+bash</p>
+<pre><code># 如果之前从未运行 npm install，需要先运行 npm install 安装依赖
+npm run dev
+</code></pre>
+<p>运行后你会看到类似输出并自动启动一个应用程序：
+bash</p>
+<pre><code>$ npm run dev
+&gt; dev
+&gt; eziapp-builder --mode debug
+! no vite.config.js found, using default config.
+╔════════════════════════════════════════════════╗
+║ VITE v7.2.2 ready in 54 ms                     ║
+║                                                ║
+║  ➜  devEntry: http://localhost:5173/          ║
+║  ➜  EziApp:   helloworld running [pid:111104] ║
+║  ➜  Package:  com.ezi.app.helloworld.debug    ║
+║  ➜  Started:  2025/11/17 20:47:52             ║
+╚════════════════════════════════════════════════╝
+20:47:52 [helloworld] Hello from TypeScript!
+</code></pre>
+<p>此时你可以修改 <code>src/main.ts</code> 或 <code>index.html</code>，保存后应用程序页面会自动刷新。
+TIP
+修改 <code>ezi.config.ts</code> 后需要重新执行 <code>npm run dev</code> 才能生效。</p>
+<h2>5、构建与发布 转到 <a href="https://eziapp.dev/quick-start/release.html">构建与发布</a> 查看更多信息。</h2>
+<h2>常见问题 * 问：运行 <code>npm run dev</code> 或 <code>npm run build</code> 时提示： 'eziapp-builder' 不是内部或外部命令，也不是可运行的程序或批处理文件。</h2>
+<p>答：请先执行 <code>npm install</code> 安装依赖，再重新运行。</p>
+                </div>
+            </section>
+            <section id="page-26" class="page-section">
+                <div class="page-header">
+                    <h2>后端区分客户端版本</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/best-practices/%E5%90%8E%E7%AB%AF%E5%8C%BA%E5%88%86%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%89%88%E6%9C%AC.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/best-practices/%E5%90%8E%E7%AB%AF%E5%8C%BA%E5%88%86%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%89%88%E6%9C%AC.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>后端区分客户端版本 EziApp 会将 EziApp 版本、客户端名和客户端版本追加到所有由 EziApp 发起的请求的 userAgent 请求头中。</h1>
+<p>userAgent 示例
+text</p>
+<pre><code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0 EziApp/0.0.0 myProject/0.0.0
+</code></pre>
+<p>在上文中 <code>EziApp/0.0.0</code> 是 EziApp 框架版本号，由当前使用的框架版本决定不可修改。<code>myProject/0.0.0</code> 客户端名和版本号，可在 <code>ezi.config.ts</code> 中修改。
+后端代码通过解析 userAgent 即可确认框架版本、客户端名和客户端版本。<br/>
+除此之外还可以识别出操作系统类型、操作系统版本、操作系统架构、Webview 版本号等信息。</p>
+                </div>
+            </section>
+            <section id="page-27" class="page-section">
+                <div class="page-header">
+                    <h2>托盘</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/api-reference/tray.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/api-reference/tray.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>托盘 ## 导入 TypeScript</h1>
+<pre><code>import tray from "@eziapp-org/bridge/tray"
+</code></pre>
+<h2>定义 ```</h2>
+<p>import { Window } from "./windowm";
+export type TrayMenuItem = {
+    /<strong>
+     * 菜单项的类型
+     */
+    type: "normal" | "separator" | "submenu";
+    /</strong>
+     * 菜单项的标签
+     <em>/
+    label: string;
+    /</em><em>
+     * 菜单项的id，目前不需要填，框架会自动分配
+     </em>/
+    id?: number;
+    /<strong>
+     * 菜单项是否可用
+     */
+    enabled?: boolean;
+    /</strong>
+     * 菜单项是否被勾选
+     <em>/
+    checked?: boolean;
+    /</em><em>
+     * 子菜单项，仅当type为submenu时有效
+     </em>/
+    submenu?: TrayMenuItem[];
+};
+declare class Tray {
+    private menuItems;
+    /<strong>
+     * 显示托盘图标
+     * @param mainWindow 指定点击托盘图标时要显示的主窗口
+     * @returns
+     */
+    show(mainWindow: Window): Promise<string>;
+    /</string></strong>
+     * 隐藏托盘图标
+     * @returns
+     <em>/
+    hide(): Promise<string>;
+    /</string></em><em>
+     * 设置托盘图标的右键菜单
+     * @param menuItems 菜单项数组
+     * @returns
+     </em>/
+    setContextMenu(menuItems: TrayMenuItem[]): Promise<traymenuitem[]>;
+    /<strong>
+     * 更新托盘图标的右键菜单
+     * 自动引用之前设置的菜单项数组
+     * @returns
+     */
+    update(): Promise<traymenuitem[] undefined="" |="">;
+    /</traymenuitem[]></strong>
+     * 获取当前托盘图标的右键菜单项数组
+     * @returns
+     <em>/
+    getContextMenu(): TrayMenuItem[];
+    /</em><em>
+     * 设置托盘图标菜单项点击回调
+     * @param callback 点击回调函数，参数为被点击的菜单项，参数是被点击的菜单项对象
+     </em>/
+    setOnClick(callback: (item: TrayMenuItem) =&gt; void): string;
+}
+declare const _default: Tray;
+export default _default;
+```</traymenuitem[]></p>
+                </div>
+            </section>
+            <section id="page-28" class="page-section">
+                <div class="page-header">
+                    <h2>官方扩展</h2>
+                    <div class="page-meta">
+                        <span>📄 原文链接:</span>
+                        <a href="https://eziapp.dev/extensions/official.html" target="_blank" rel="noopener noreferrer">https://eziapp.dev/extensions/official.html</a>
+                    </div>
+                </div>
+                <div class="markdown-body">
+                    <h1>官方扩展 ⚠️ 该页面还在建设中....</h1>
+                </div>
+            </section>
+            </div>
+        </div>
+    </div>
+    
+    <div class="page-indicator"></div>
+    
+    <a href="#" class="back-to-top" title="回到顶部">↑</a>
+    
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.page-section');
+            const dotsContainer = document.querySelector('.page-indicator');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+            
+            if (dotsContainer && sections.length > 0) {
+                dotsContainer.innerHTML = '';
+                sections.forEach((section, index) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'page-dot' + (index === 0 ? ' active' : '');
+                    dot.addEventListener('click', function() {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+            }
+            
+            const dots = document.querySelectorAll('.page-dot');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -70% 0px',
+                threshold: 0
+            };
+            
+            let currentActiveIndex = 0;
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const sectionId = entry.target.id;
+                        const index = parseInt(sectionId.replace('page-', ''));
+                        
+                        if (!isNaN(index) && index !== currentActiveIndex) {
+                            currentActiveIndex = index;
+                            
+                            navLinks.forEach((link, i) => {
+                                link.classList.remove('active');
+                                if (link.getAttribute('href') === '#' + sectionId) {
+                                    link.classList.add('active');
+                                }
+                            });
+                            
+                            dots.forEach((dot, i) => {
+                                dot.classList.remove('active');
+                                if (i === index) {
+                                    dot.classList.add('active');
+                                }
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+
+</body>
+</html>
