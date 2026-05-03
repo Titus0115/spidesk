@@ -1,0 +1,22 @@
+{
+  "name": "jd-spider-frontend",
+  "version": "1.0.0",
+  "description": "京东商品搜索爬虫 - EziApp 前端",
+  "type": "module",
+  "scripts": {
+    "dev": "eziapp-builder --mode debug",
+    "build": "eziapp-builder --mode release"
+  },
+  "keywords": [
+    "eziapp",
+    "jd",
+    "spider"
+  ],
+  "author": "Spider App",
+  "license": "MIT",
+  "devDependencies": {
+    "@eziapp-org/bridge": "^0.0.1",
+    "typescript": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}
