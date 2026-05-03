@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>京东商品搜索爬虫</title>
+  <link rel="stylesheet" href="./src/main.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="header-content">
+        <div class="app-title">
+          <svg class="app-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM15.5 16H8.5C8.22 16 8 15.78 8 15.5V8.5C8 8.22 8.22 8 8.5 8H15.5C15.78 8 16 8.22 16 8.5V15.5C16 15.78 15.78 16 15.5 16Z" fill="currentColor"/>
+            <rect x="10" y="10" width="4" height="4" rx="1" fill="currentColor" opacity="0.5"/>
+          </svg>
+          <span class="title-text">京东商品搜索爬虫</span>
+        </div>
+        <div class="header-actions">
+          <button id="cookie-btn" class="btn btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 14C9.10457 14 10 13.1046 10 12C10 10.8954 9.10457 10 8 10C6.89543 10 6 10.8954 6 12C6 13.1046 6.89543 14 8 14Z" fill="currentColor"/>
+              <path d="M16 10C17.1046 10 18 9.10457 18 8C18 6.89543 17.1046 6 16 6C14.8954 6 14 6.89543 14 8C14 9.10457 14.8954 10 16 10Z" fill="currentColor"/>
+              <path d="M13 18C14.1046 18 15 17.1046 15 16C15 14.8954 14.1046 14 13 14C11.8954 14 11 14.8954 11 16C11 17.1046 11.8954 18 13 18Z" fill="currentColor"/>
+            </svg>
+            <span>Cookie 设置</span>
+          </button>
+          <div id="cookie-status" class="cookie-status hidden">
+            <span class="status-indicator status-active"></span>
+            <span>Cookie 已配置</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-input-group">
+            <input 
+              type="text" 
+              id="search-keyword" 
+              class="search-input" 
+              placeholder="输入搜索关键词，如：iPhone、笔记本电脑..."
+            >
+            <div class="search-options">
+              <div class="option-group">
+                <label class="option-label">爬取页数：</label>
+                <select id="page-count" class="select-input">
+                  <option value="1">1 页</option>
+                  <option value="2">2 页</option>
+                  <option value="3" selected>3 页</option>
+                  <option value="5">5 页</option>
+                  <option value="10">10 页</option>
+                </select>
+              </div>
+            </div>
+            <button id="search-btn" class="btn btn-primary btn-search">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>搜索</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="loading-section" id="loading-section">
+        <div class="loading-content">
+          <div class="spinner"></div>
+          <p class="loading-text">正在爬取商品数据，请稍候...</p>
+          <p class="loading-hint">搜索京东商品，获取标题、价格、店铺等信息</p>
+        </div>
+      </section>
+
+      <section class="results-section" id="results-section">
+        <div class="results-header">
+          <div class="results-info">
+            <h2 class="results-title">搜索结果</h2>
+            <span id="results-count" class="results-count">共 0 件商品</span>
+          </div>
+          <div class="results-actions" id="results-actions">
+            <button id="prev-page-btn" class="btn btn-secondary btn-small" disabled>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>上一页</span>
+            </button>
+            <span id="page-info" class="page-info">第 1 页</span>
+            <button id="next-page-btn" class="btn btn-secondary btn-small" disabled>
+              <span>下一页</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="results-grid" id="results-grid">
+          <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h3>暂无数据</h3>
+            <p>输入关键词开始搜索京东商品</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="cookie-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Cookie 设置</h3>
+        <button id="close-modal-btn" class="close-btn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div class="info-header">
+            <svg class="info-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 16H12V12H11M12 8H12.01M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h4>为什么需要 Cookie？</h4>
+          </div>
+          <p>京东搜索页面可能需要登录才能获取完整的商品数据。通过导入浏览器 Cookie，可以让爬虫以您的登录身份访问京东，获取更准确的搜索结果。</p>
+        </div>
+
+        <div class="steps-box">
+          <h4 class="steps-title">获取 Cookie 步骤</h4>
+          <ol class="steps-list">
+            <li>
+              <span class="step-num">1</span>
+              <span class="step-text">在浏览器中安装 <strong>Cookie-Editor</strong> 扩展</span>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <span class="step-text">访问 <strong>京东官网</strong> (jd.com) 并登录您的账号</span>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <span class="step-text">点击浏览器工具栏的 Cookie-Editor 图标</span>
+            </li>
+            <li>
+              <span class="step-num">4</span>
+              <span class="step-text">点击 <strong>「导出」</strong> 按钮，选择 <strong>「JSON」</strong> 格式</span>
+            </li>
+            <li>
+              <span class="step-num">5</span>
+              <span class="step-text">将复制的 Cookie JSON 粘贴到下方输入框</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="form-group">
+          <label for="cookie-input" class="form-label">Cookie JSON</label>
+          <textarea 
+            id="cookie-input" 
+            class="form-textarea" 
+            placeholder='粘贴 Cookie-Editor 导出的 JSON 数据，例如：
+[
+  {
+    "name": "pt_key",
+    "value": "xxx",
+    "domain": ".jd.com",
+    "path": "/",
+    ...
+  }
+]'
+          ></textarea>
+          <p class="form-hint">支持 Cookie-Editor 导出的标准 JSON 格式</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="clear-cookies-btn" class="btn btn-danger btn-small">清除 Cookie</button>
+        <div class="footer-right">
+          <button id="cancel-modal-btn" class="btn btn-secondary btn-small">取消</button>
+          <button id="save-cookie-btn" class="btn btn-primary btn-small">保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">
+    <span id="toast-message"></span>
+  </div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
