@@ -1,0 +1,286 @@
+{
+  "cookies": {
+    ".jd.com": [
+      {
+        "name": "TrackID",
+        "value": "1W_IngkmgkfNAMam5IeAxcs6TI09CyPLS1ezhpuMDJEqMQF3iFfjOWDUVAgDIJB0zDV6nMQpGleVZ_wxn_QPgnR818tsbB_SJpb3J_xW9uuABzGVCPO2geNUG6pOYFy1l",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1810373292,
+        "secure": true,
+        "httpOnly": false,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "_pst",
+        "value": "Tohti0115",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1778405292,
+        "secure": true,
+        "httpOnly": true,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "_gia_d",
+        "value": "1",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1777787872,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "ipLoc-djd",
+        "value": "31-2686-2688-15282",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1779874325,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "cid",
+        "value": "9",
+        "domain": ".jd.com",
+        "path": "/",
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "sdtoken",
+        "value": "AAbEsBpEIOVjqTAKCQtvQu179IP1dArLcGRnp8qobn-gOJGsNQRV48snAmfCh1K6shtTgzd2q-DTW38oZgb3aklCB_mvKnb9OgLj1ctpnQxRpBugPmtbpnpM7KnAXsV0RNCrD2BjvE8KdRfK2_g44M92zpj_5LOxZu_xAMXxqMuuw_YyRzwcullZnA",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1777789569,
+        "secure": true,
+        "httpOnly": false,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "__jdb",
+        "value": "143920055.4.1775813270012340339082|3.1777787752",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1777789561,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "areaId",
+        "value": "31",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1778146324,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "3AB9D23F7A4B3CSS",
+        "value": "jdd03KVRTU3OMBP3COWRRLMCL7AWMLF5ZREWHSTII5EQEG6YCI2HA2N2XWHWIDENMEFMD2EWHJFEG773VYT4QB7LQB7AR6EAAAAM55RUEVNAAAAAACAJID7GV7SKRLIX",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1808891752,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "cn",
+        "value": "0",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1777789562,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "3AB9D23F7A4B3C9B",
+        "value": "KVRTU3OMBP3COWRRLMCL7AWMLF5ZREWHSTII5EQEG6YCI2HA2N2XWHWIDENMEFMD2EWHJFEG773VYT4QB7LQB7AR6E",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1803707762,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "shshshfpx",
+        "value": "4055fe0a-78d1-c76b-12c0-71de5385c6d6-1775813270",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1810373270,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "__jdv",
+        "value": "181111935|code.mthreads.com|-|referral|-|1777282324106",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1778578324,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "shshshfpb",
+        "value": "BApXWoudg7_hAo1AaipYp36AJGKnoQ3cMBjfANV9q9xJ1O-hUdZLfwku62dxYi48TENsL5KLU08FiJe5n4qkJ4glKcA4",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1812347762,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "umc_count",
+        "value": "1",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1777823999,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "mail_times",
+        "value": "4%2C1%2C1777787753030",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1777823999,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "light_key",
+        "value": "AASBKE7rOxgWQziEhC_QY6ya98yJe_txBLQsQnx9yps3U53Ubr_qiFyJCsZ7k92D80xIssQB",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1810373292,
+        "secure": true,
+        "httpOnly": true,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "flash",
+        "value": "3_a3ppfXVCSjjyQpGt2L1_-pixxU8k6DhiwJEdw_MD-xhykcLUSEwsIML_MVgGoDkz4pBdcparw3rlp7kQY8O46ce9n60Km_MDjAFUdTsUVzDoVngdgG4OItaaAOnFRXe3YKdoWZNk4UnxG21sg3sncBafeMAaXv7ZJwtzLMUV7GVx",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1812347761,
+        "secure": true,
+        "httpOnly": true,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "thor",
+        "value": "24609CAAE5FC4ACE78D56835FE901CD4844574283B2F514F6CE390DA13E17A836CAE0F33A4C1DB96351CE50937D2EB1D90B236C0EEDC79BCCA083400C28A9A636A844325873FCF55448907AC7B444D01F461E745EEACAA6C8701093D338A6E910864EBEE6E01557D01CBF9F8737376ACAFE7930F5B7E77D2795DB0F8E1A5A6022BCBFE2FBE0C42DF2687EB8AF0E6C3C8",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1812347752,
+        "secure": true,
+        "httpOnly": true,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "pinId",
+        "value": "vYgvJV01r9d4LF7FK8COGg",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1807349292,
+        "secure": true,
+        "httpOnly": false,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "__jda",
+        "value": "143920055.1775813270012340339082.1775813270.1777282324.1777787752.3",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1793339761,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "__jdc",
+        "value": "143920055",
+        "domain": ".jd.com",
+        "path": "/",
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "__jdu",
+        "value": "1775813270012340339082",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1793339774,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "_tp",
+        "value": "A7jVgb852yr75w9bV105Zg%3D%3D",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1778405292,
+        "secure": true,
+        "httpOnly": false,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "PCSYCityID",
+        "value": "CN_650000_653100_0",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1778392553,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "pin",
+        "value": "Tohti0115",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1810373292,
+        "secure": true,
+        "httpOnly": false,
+        "same_site": "no_restriction"
+      },
+      {
+        "name": "shshshfpa",
+        "value": "4055fe0a-78d1-c76b-12c0-71de5385c6d6-1775813270",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1812347761,
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "unick",
+        "value": "%E6%98%8A%E6%97%A5%E5%A4%A9HRT",
+        "domain": ".jd.com",
+        "path": "/",
+        "expires": 1810373292,
+        "secure": true,
+        "httpOnly": false,
+        "same_site": "no_restriction"
+      }
+    ],
+    "search.jd.com": [
+      {
+        "name": "o2State",
+        "value": "",
+        "domain": "search.jd.com",
+        "path": "/",
+        "secure": false,
+        "httpOnly": false
+      },
+      {
+        "name": "is_avif",
+        "value": "onAVIF",
+        "domain": "search.jd.com",
+        "path": "/",
+        "expires": 1777874161,
+        "secure": false,
+        "httpOnly": false
+      }
+    ]
+  },
+  "updated_at": "2026-05-03T13:56:20.804790500+08:00"
+}
