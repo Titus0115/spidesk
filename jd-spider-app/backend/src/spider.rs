@@ -1,7 +1,7 @@
 use super::types::{CookieItem, Product};
 use regex::Regex;
 use reqwest::header;
-use scraper::{Html, Selector};
+use scraper::Html;
 use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
@@ -158,10 +158,9 @@ impl JdSpider {
 
     fn parse_products(&self, html: &str, seen_ids: &mut HashSet<String>) -> Vec<Product> {
         let mut products = Vec::new();
-        let document = Html::parse_document(html);
         
         let sku_re = Regex::new(r#"data-sku="(\d+)""#).unwrap();
-        let now = chrono::Local::now();
+        let now = chrono::Local::now().to_rfc3339();
 
         for cap in sku_re.captures_iter(html) {
             let sku_id = cap.get(1).unwrap().as_str().to_string();
@@ -188,7 +187,7 @@ impl JdSpider {
                 shop_name,
                 shop_type: String::new(),
                 comment_count: 0,
-                crawl_time: now,
+                crawl_time: now.clone(),
             });
         }
 

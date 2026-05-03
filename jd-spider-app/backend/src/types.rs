@@ -13,8 +13,7 @@ pub struct Product {
     pub shop_name: String,
     pub shop_type: String,
     pub comment_count: i64,
-    #[serde(with = "chrono::serde::ts_seconds")]
-    pub crawl_time: chrono::DateTime<chrono::Local>,
+    pub crawl_time: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

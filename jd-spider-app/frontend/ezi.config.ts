@@ -1,13 +1,10 @@
-import { defineConfig } from "@eziapp-org/bridge";
-
-export default defineConfig({
+export default {
   application: {
     name: "京东商品搜索爬虫",
     package: "com.spider.jdsearch",
     version: "1.0.0",
     description: "京东商品搜索爬虫桌面应用",
     author: "Spider App",
-    icon: "image/icon.png",
     singleInstance: true,
   },
   window: {
@@ -28,4 +25,4 @@ export default defineConfig({
     { type: "separator", label: "" },
     { type: "normal", label: "退出" },
   ],
-});
+};

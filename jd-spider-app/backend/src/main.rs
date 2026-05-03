@@ -20,6 +20,8 @@ async fn main() {
     println!("  Listening on http://{}", addr);
     println!("========================================");
     
-    let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
-    axum::serve(listener, app).await.unwrap();
+    axum::Server::bind(&addr)
+        .serve(app.into_make_service())
+        .await
+        .unwrap();
 }

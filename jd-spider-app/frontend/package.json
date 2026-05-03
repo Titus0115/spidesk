@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "eziapp-builder --mode debug",
-    "build": "eziapp-builder --mode release"
+    "build": "eziapp-builder --mode release",
+    "preview": "vite"
   },
   "keywords": [
     "eziapp",
@@ -15,8 +16,7 @@
   "author": "Spider App",
   "license": "MIT",
   "devDependencies": {
-    "@eziapp-org/bridge": "^0.0.1",
     "typescript": "^5.0.0",
-    "vite": "^7.0.0"
+    "vite": "^5.0.0"
   }
 }
